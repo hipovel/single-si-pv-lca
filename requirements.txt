@@ -1,0 +1,9 @@
+matplotlib
+numpy
+openpyxl
+pandas
+pypdf
+reportlab
+requests
+seaborn
+
