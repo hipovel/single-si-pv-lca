@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import argparse
 from calendar import monthrange
 import json
 from pathlib import Path
@@ -9,13 +10,21 @@ import numpy as np
 import pandas as pd
 
 from project_utils import markdown_table
+from runtime_paths import (
+    NASA_CACHE,
+    PACKAGE_ROOT,
+    PROCESSED as RUN_PROCESSED,
+    RUN_DOCS,
+    RUN_FIGURES,
+    add_run_dir_argument,
+)
 
 
-BASE = Path(__file__).resolve().parents[1]
-RAW = BASE / "data_raw" / "nasa_power"
-PROCESSED = BASE / "data_processed"
-FIGURES = BASE / "figures_interim_boundary_corrected"
-DOCS = BASE / "docs"
+BASE = PACKAGE_ROOT
+RAW = NASA_CACHE
+PROCESSED = RUN_PROCESSED
+FIGURES = RUN_FIGURES / "intermediate"
+DOCS = RUN_DOCS
 for directory in [RAW, PROCESSED, FIGURES, DOCS]:
     directory.mkdir(parents=True, exist_ok=True)
 
@@ -55,6 +64,23 @@ PROVINCE_CAPITALS = [
 ]
 NATIVE_PLOTS_ENABLED = False  # v3 uses the dedicated ReportLab renderer.
 
+# --- Uncertainty assumptions for the gCO2e/kWh (life-cycle carbon intensity) propagation ---
+# The manufacturing-side Monte Carlo (advanced_lca_scenarios.py) covers material factors,
+# amounts, efficiency, process energy and grid. The regional gCO2e/kWh additionally depends
+# on solar resource, performance ratio and degradation, which were treated as fixed point
+# values. The following explicit, scenario-independent assumptions propagate that
+# generation-side uncertainty (and a representative manufacturing-side spread) into the
+# regional gCO2e/kWh so the indicator is no longer presented as a single deterministic number.
+CI_RNG_SEED = 20240725
+CI_N = 20_000
+SOLAR_GSD = 1.04          # residual interannual / representativeness uncertainty of the 10-yr mean GHI
+PR_MEAN = 0.80
+PR_SD = 0.03
+DEGRADATION_MEAN = 0.0045
+DEGRADATION_SD = 0.0008
+MANUFACTURING_GSD = 1.19  # representative relative spread from the national-grid MC (P5/P50~0.85, P95/P50~1.19)
+LIFETIME_YEARS = 25
+
 
 def fetch_nasa_monthly(lat: float, lon: float, start: int = 2014, end: int = 2023) -> dict:
     import requests
@@ -81,13 +107,19 @@ def fetch_nasa_monthly(lat: float, lon: float, start: int = 2014, end: int = 202
     raise RuntimeError(f"NASA POWER request failed after retries: {last_error}")
 
 
-def collect_nasa_data(force: bool = False) -> pd.DataFrame:
+def collect_nasa_data(force: bool = False, allow_network: bool = False) -> pd.DataFrame:
     rows = []
-    for province, city, lat, lon in PROVINCE_CAPITALS:
-        target = RAW / f"nasa_power_monthly_{province}_{city}_2014_2023.json"
+    for cache_index, (province, city, lat, lon) in enumerate(PROVINCE_CAPITALS, start=1):
+        target = RAW / f"nasa_power_monthly_{cache_index:02d}_2014_2023.json"
         if target.exists() and not force:
             payload = json.loads(target.read_text(encoding="utf-8"))
         else:
+            if not allow_network:
+                raise FileNotFoundError(
+                    f"NASA POWER cache is missing: {target}. "
+                    "The v3 reproduction workflow is offline by default; "
+                    "use --allow-network only if a fresh download is intended."
+                )
             payload = fetch_nasa_monthly(lat, lon)
             target.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
             time.sleep(0.25)
@@ -128,9 +160,9 @@ def province_yield(monthly: pd.DataFrame) -> pd.DataFrame:
         monthly.groupby(["province", "representative_city", "latitude", "longitude", "year"], as_index=False)
         .agg(ghi_kWh_m2_year=("ghi_kWh_m2_month", "sum"), mean_t2m_C=("t2m_C", "mean"))
     )
-    pr = 0.80
-    lifetime_years = 25
-    degradation = 0.0045
+    pr = PR_MEAN
+    lifetime_years = LIFETIME_YEARS
+    degradation = DEGRADATION_MEAN
     lifetime_multiplier = sum((1 - degradation) ** y for y in range(lifetime_years))
     annual["specific_yield_kWh_kWp_year"] = annual["ghi_kWh_m2_year"] * pr
     summary = (
@@ -153,7 +185,7 @@ def province_yield(monthly: pd.DataFrame) -> pd.DataFrame:
 
 def production_use_matrix(yield_summary: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
     cf = pd.read_csv(PROCESSED / "pv_cf_scenario_results.csv", encoding="utf-8-sig")
-    cf = cf[cf["region"] != "全国"].copy()
+    cf = cf[~cf["region"].isin(["全国", "西藏"])].copy()
     # If a shell displayed mojibake, the CSV itself should still be UTF-8. This guard catches broken copies.
     matched = set(cf["region"]).intersection(set(yield_summary["province"]))
     if len(matched) < 20:
@@ -340,8 +372,9 @@ def write_extended_report(yield_summary: pd.DataFrame, matrix: pd.DataFrame, sam
         "- NASA POWER 的 ALLSKY_SFC_SW_DWN 为水平面太阳总辐照度，本文作为省域比较的筛选代理值。",
         "- 默认性能比 PR=0.80，寿命 25 年，年衰减率 0.45%。",
         "- 当前结果未纳入支架、逆变器、运输、安装、运维和回收阶段，重点用于制造端碳足迹与发电量耦合分析。",
+        "- 同省生产同省使用的 gCO2e/kWh 已按显式假设（太阳辐照 GSD=1.04、PR=0.80±0.03、衰减率 0.45%±0.08%、制造端代表性 GSD=1.19）做蒙特卡洛传播，P5/P50/P95 见 data_processed/same_province_ci_uncertainty.csv。",
     ]
-    (DOCS / "扩展数据与分析说明.md").write_text("\n".join(lines), encoding="utf-8-sig")
+    (DOCS / "extended_dataset_summary.md").write_text("\n".join(lines), encoding="utf-8-sig")
 
     sources = pd.DataFrame(
         [
@@ -389,13 +422,118 @@ def write_extended_report(yield_summary: pd.DataFrame, matrix: pd.DataFrame, sam
         "- 中国省级光伏装机、制造产能或产量数据，用于加权平均而非简单省会代表。",
         "- 运输距离和物流模式，用于从 cradle-to-gate 扩展到 cradle-to-site。",
     ]
-    (DOCS / "面向Sustainability期刊的升级分析框架.md").write_text("\n".join(brief), encoding="utf-8-sig")
+    (DOCS / "journal_analysis_framework.md").write_text("\n".join(brief), encoding="utf-8-sig")
+
+
+def ci_monte_carlo(same: pd.DataFrame) -> pd.DataFrame:
+    """Propagate generation-side and representative manufacturing-side uncertainty
+    into the same-province gCO2e/kWh life-cycle carbon intensity.
+
+    Each same-province row already carries a deterministic ``total_kgCO2e_per_kWp``
+    and ``lifetime_generation_kWh_kWp``. We draw, per row, ``CI_N`` samples of the
+    manufacturing footprint (lognormal around the point value, GSD=MANUFACTURING_GSD),
+    the solar resource (lognormal, GSD=SOLAR_GSD), the performance ratio (normal,
+    PR_MEAN/PR_SD, clipped) and the degradation rate (normal, clipped), then form
+    ``CI = CF_kWp * 1000 / G_life`` and return P5/P50/P95. The draw is fully
+    reproducible via ``CI_RNG_SEED``.
+    """
+    rng = np.random.default_rng(CI_RNG_SEED)
+    base_mult = sum((1 - DEGRADATION_MEAN) ** y for y in range(LIFETIME_YEARS))
+    rows = []
+    for _, row in same.iterrows():
+        cf_kwp = float(row["total_kgCO2e_per_kWp"])
+        g_life = float(row["lifetime_generation_kWh_kWp"])
+        cf_draw = cf_kwp * np.exp(rng.normal(0.0, np.log(MANUFACTURING_GSD), CI_N))
+        solar = np.exp(rng.normal(0.0, np.log(SOLAR_GSD), CI_N))
+        pr = np.clip(rng.normal(PR_MEAN, PR_SD, CI_N), 0.60, 0.95)
+        deg = np.clip(rng.normal(DEGRADATION_MEAN, DEGRADATION_SD, CI_N), 0.0, 0.02)
+        life_mult = np.where(deg > 0.0, (1.0 - (1.0 - deg) ** LIFETIME_YEARS) / deg, LIFETIME_YEARS)
+        g_draw = g_life * solar * (pr / PR_MEAN) * (life_mult / base_mult)
+        ci = cf_draw * 1000.0 / g_draw
+        rows.append(
+            {
+                "production_province": row["production_province"],
+                "total_kgCO2e_per_kWp": cf_kwp,
+                "lifetime_generation_kWh_kWp": g_life,
+                "ci_p50_gCO2e_kWh": float(np.percentile(ci, 50)),
+                "ci_p5_gCO2e_kWh": float(np.percentile(ci, 5)),
+                "ci_p95_gCO2e_kWh": float(np.percentile(ci, 95)),
+            }
+        )
+    out = pd.DataFrame(rows).sort_values("ci_p50_gCO2e_kWh").reset_index(drop=True)
+    out.to_csv(PROCESSED / "same_province_ci_uncertainty.csv", index=False, encoding="utf-8-sig")
+    return out
+
+
+def technology_factor_ci() -> pd.DataFrame:
+    """Extend the gCO2e/kWh uncertainty propagation from the 19.5% reference
+    component to the paper's headline PERC/TOPCon/HJT x 3-factor combinations.
+
+    For each combination we rebuild the per-province manufacturing footprint
+    (material emission is grid-independent; the foreground electricity portion is
+    rescaled from the national average grid, 0.5306, to each province's 2023
+    factor) and propagate the same generation-side + representative-manufacturing
+    uncertainty used by ``ci_monte_carlo``. An independent RNG stream is used so
+    the reference-component CSV stays byte-for-byte identical.
+    """
+    det = pd.read_csv(PROCESSED / "advanced_deterministic_technology_factor_results.csv", encoding="utf-8-sig")
+    grid = pd.read_csv(PROCESSED / "china_2023_power_co2_factors.csv", encoding="utf-8-sig")
+    yield_df = pd.read_csv(PROCESSED / "same_province_lifecycle_carbon_intensity.csv", encoding="utf-8-sig")
+    grid_map = dict(zip(grid["region"].astype(str), grid["grid_ef_kgCO2_per_kWh"].astype(float)))
+    gen_map = dict(zip(yield_df["production_province"].astype(str), yield_df["lifetime_generation_kWh_kWp"].astype(float)))
+    national_ef = float(grid.loc[grid["region"].astype(str).str.contains("全国"), "grid_ef_kgCO2_per_kWh"].iloc[0])
+    rng = np.random.default_rng(CI_RNG_SEED + 1)
+    base_mult = sum((1 - DEGRADATION_MEAN) ** y for y in range(LIFETIME_YEARS))
+    rows = []
+    for _, drow in det.iterrows():
+        tech = str(drow["technology"])
+        factor = str(drow["factor_scenario"])
+        eff = float(drow["module_efficiency"])
+        material_m2 = float(drow["material_kgCO2e_per_m2"])
+        energy_kwh_m2 = float(drow["energy_kgCO2e_per_m2"]) / national_ef
+        for province in gen_map:
+            g_p = grid_map.get(str(province))
+            if g_p is None:
+                continue
+            cf_kwp = (material_m2 + energy_kwh_m2 * g_p) / eff
+            g_life = float(gen_map[province])
+            cf_draw = cf_kwp * np.exp(rng.normal(0.0, np.log(MANUFACTURING_GSD), CI_N))
+            solar = np.exp(rng.normal(0.0, np.log(SOLAR_GSD), CI_N))
+            pr = np.clip(rng.normal(PR_MEAN, PR_SD, CI_N), 0.60, 0.95)
+            deg = np.clip(rng.normal(DEGRADATION_MEAN, DEGRADATION_SD, CI_N), 0.0, 0.02)
+            life_mult = np.where(deg > 0.0, (1.0 - (1.0 - deg) ** LIFETIME_YEARS) / deg, LIFETIME_YEARS)
+            g_draw = g_life * solar * (pr / PR_MEAN) * (life_mult / base_mult)
+            ci = cf_draw * 1000.0 / g_draw
+            rows.append({
+                "technology": tech,
+                "factor_scenario": factor,
+                "production_province": province,
+                "total_kgCO2e_per_kWp": cf_kwp,
+                "lifetime_generation_kWh_kWp": g_life,
+                "ci_p50_gCO2e_kWh": float(np.percentile(ci, 50)),
+                "ci_p5_gCO2e_kWh": float(np.percentile(ci, 5)),
+                "ci_p95_gCO2e_kWh": float(np.percentile(ci, 95)),
+            })
+    out = pd.DataFrame(rows).sort_values(
+        ["technology", "factor_scenario", "ci_p50_gCO2e_kWh"]
+    ).reset_index(drop=True)
+    out.to_csv(PROCESSED / "technology_factor_ci_uncertainty.csv", index=False, encoding="utf-8-sig")
+    return out
 
 
 def main() -> None:
-    monthly = collect_nasa_data()
+    parser = argparse.ArgumentParser(description="Generate regional PV-yield and production-use datasets.")
+    add_run_dir_argument(parser)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--offline", action="store_true", help="require all 31 cached NASA POWER files (default)")
+    mode.add_argument("--allow-network", action="store_true", help="download a missing NASA POWER cache file")
+    args = parser.parse_args()
+
+    monthly = collect_nasa_data(allow_network=bool(args.allow_network))
     yield_summary, _annual = province_yield(monthly)
     matrix, same = production_use_matrix(yield_summary)
+    ci = ci_monte_carlo(same)
+    tf = technology_factor_ci()
     green = efficiency_and_green_power_scenarios()
     if NATIVE_PLOTS_ENABLED:
         try:
@@ -408,7 +546,7 @@ def main() -> None:
             )
     else:
         (DOCS / "native_plot_backend_status.txt").write_text(
-            "Native plotting intentionally skipped for change_factor_v3_factor_reaudited. "
+            "Native plotting intentionally skipped for the AIMS v3 workflow. "
             "Factor-updated figures are generated by code/render_figures_reportlab.py.\n",
             encoding="utf-8",
         )

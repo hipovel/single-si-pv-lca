@@ -1,0 +1,3 @@
+﻿dataset,publisher,years_used,variables,used_for,download_url
+NASA POWER monthly point meteorology and solar radiation,NASA Langley Research Center POWER Project,2014-2023,ALLSKY_SFC_SW_DWN; T2M,Province representative-city PV yield and lifetime gCO2e/kWh analysis,https://power.larc.nasa.gov/api/pages/
+NASA POWER API query template,NASA POWER,2014-2023,ALLSKY_SFC_SW_DWN; T2M,Reproducible monthly point API calls by latitude and longitude,"https://power.larc.nasa.gov/api/temporal/monthly/point?parameters=ALLSKY_SFC_SW_DWN,T2M&community=RE&longitude={lon}&latitude={lat}&start=2014&end=2023&format=JSON"

@@ -15,6 +15,8 @@ replace the canonical project figures.
 from __future__ import annotations
 
 import argparse
+import shutil
+import sys
 from pathlib import Path
 import subprocess
 from typing import Callable, Iterable, Sequence
@@ -22,14 +24,24 @@ from typing import Callable, Iterable, Sequence
 import numpy as np
 import pandas as pd
 from reportlab.lib import colors
+from reportlab import rl_config
 from reportlab.pdfgen import canvas
 
+# Produce byte-identical PDFs across runs: suppress timestamps, creator and
+# other volatile metadata so that re-rendering never breaks SHA256 comparisons.
+rl_config.invariant = 1
+
 from scenario_ordering import FACTOR_SCENARIO_ORDER, TECHNOLOGY_ORDER, sort_technology_scenarios
+from project_utils import NATIONAL_GRID_EF
+from runtime_paths import (
+    PROCESSED as RUN_PROCESSED,
+    RUN_FIGURES,
+    add_run_dir_argument,
+)
 
 
-BASE = Path(__file__).resolve().parents[1]
-PROCESSED = BASE / "data_processed"
-FIGURES = BASE / "figures_v4_rng_stabilized"
+PROCESSED = RUN_PROCESSED
+FIGURES = RUN_FIGURES / "all"
 FIGURES.mkdir(parents=True, exist_ok=True)
 MC_SAMPLE_DIR = PROCESSED / "monte_carlo_samples_v4"
 FINAL_MODE = False
@@ -234,7 +246,7 @@ def new_pdf(name: str, inches: tuple[float, float]) -> tuple[canvas.Canvas, Path
     c = canvas.Canvas(str(path), pagesize=(width, height), pageCompression=1)
     c.setTitle(name)
     author_suffix = "final renderer" if FINAL_MODE else "verification renderer"
-    c.setAuthor(f"change_factor_v4_rng_stabilized / ReportLab {author_suffix}")
+    c.setAuthor(f"AIMS v3 reproducibility package / ReportLab {author_suffix}")
     c.setFillColor(colors.white)
     c.rect(0, 0, width, height, stroke=0, fill=1)
     return c, path, width, height
@@ -260,16 +272,58 @@ def finish(c: canvas.Canvas) -> None:
 
 
 def pdf_to_png(pdf_path: Path, width_in: float, height_in: float, dpi: int) -> None:
+    """Create a raster PNG copy of a vector PDF figure.
+
+    The paper only consumes the PDF; PNG copies are supplementary previews.
+    Rendering is done with whatever rasteriser the platform provides so the
+    script no longer crashes on non-macOS hosts:
+      * macOS with ``/usr/bin/sips`` available -> sips (original behaviour);
+      * any host with poppler's ``pdftoppm`` on PATH -> pdftoppm;
+      * any host with PyMuPDF (``fitz``) installed -> fitz (typical on Windows);
+      * otherwise the PNG copy is skipped with a warning (PDF is unaffected).
+    """
     png_path = pdf_path.with_suffix(".png")
     pixel_w = max(1, int(round(width_in * dpi)))
     pixel_h = max(1, int(round(height_in * dpi)))
-    command = [
-        "/usr/bin/sips", "-s", "format", "png", "-z", str(pixel_h), str(pixel_w),
-        str(pdf_path), "--out", str(png_path),
-    ]
-    result = subprocess.run(command, check=False, capture_output=True, text=True)
-    if result.returncode:
-        raise RuntimeError(f"sips failed for {pdf_path.name}: {result.stderr.strip() or result.stdout.strip()}")
+    if sys.platform == "darwin" and Path("/usr/bin/sips").exists():
+        command = [
+            "/usr/bin/sips", "-s", "format", "png", "-z", str(pixel_h), str(pixel_w),
+            str(pdf_path), "--out", str(png_path),
+        ]
+        result = subprocess.run(command, check=False, capture_output=True, text=True)
+        if result.returncode:
+            print(f"[warn] sips failed for {pdf_path.name}; PNG copy skipped", file=sys.stderr)
+        return png_path.exists()
+    pdftoppm = shutil.which("pdftoppm")
+    if pdftoppm:
+        result = subprocess.run(
+            [pdftoppm, "-r", str(dpi), "-png", str(pdf_path), str(png_path.with_suffix(""))],
+            check=False, capture_output=True, text=True,
+        )
+        if result.returncode == 0 and png_path.exists():
+            return True
+    try:
+        import fitz  # PyMuPDF
+    except ImportError:
+        fitz = None
+    if fitz is not None:
+        try:
+            zoom = dpi / 72.0
+            doc = fitz.open(str(pdf_path))
+            page = doc[0]
+            pix = page.get_pixmap(matrix=fitz.Matrix(zoom, zoom), alpha=False)
+            pix.save(str(png_path))
+            doc.close()
+            if png_path.exists():
+                return True
+        except Exception as exc:  # noqa: BLE001 - rasteriser is best-effort
+            print(f"[warn] PyMuPDF failed for {pdf_path.name}: {exc}", file=sys.stderr)
+    print(
+        f"[warn] No PDF-to-PNG rasteriser (sips/pdftoppm/PyMuPDF) on this platform; "
+        f"skipped PNG copy for {pdf_path.name}. The paper uses the PDF figure.",
+        file=sys.stderr,
+    )
+    return False
 
 
 def barh_figure(
@@ -349,7 +403,7 @@ def render_material_bar() -> tuple[Path, tuple[float, float]]:
 
 def render_process_energy() -> tuple[Path, tuple[float, float]]:
     df = read_csv("process_energy_boundary_audit.csv").copy()
-    df["raw_kgCO2e_per_m2_national_grid"] = df["kWh_per_m2_panel"].astype(float) * 0.5306
+    df["raw_kgCO2e_per_m2_national_grid"] = df["kWh_per_m2_panel"].astype(float) * NATIONAL_GRID_EF
     labels = {
         "polysilicon_siemens": "Polysilicon (excluded)",
         "cz_ingot": "CZ ingot",
@@ -554,14 +608,6 @@ def render_decarbonization_waterfall() -> tuple[Path, tuple[float, float]]:
         text_lines(c, cx, label_y, value_label, 7.5, BOLD, align="center")
         text_lines(c, cx, y - 13, label, 6.2, align="center", leading=7.0)
 
-    text_lines(
-        c,
-        x,
-        18,
-        "V4 boundary: Siemens-process electricity is retained for audit but excluded from all pathway totals.",
-        7.2,
-        color=rgb("#666666"),
-    )
     finish(c)
     return path, (8.8, 5.2)
 
@@ -930,7 +976,7 @@ def render_bubble() -> tuple[Path, tuple[float, float]]:
         i, j = selected_prod.index(row["production_province"]), selected_use.index(row["use_province"])
         xx, yy = x + (i + 0.5) * w / 6, y + (j + 0.5) * h / 6
         value = float(row["life_cycle_gCO2e_kWh"]); norm = (value - vmin) / (vmax - vmin)
-        radius = max(8, min(18, np.sqrt(900 / value) * 3.8))
+        radius = 8 + 10 * np.sqrt(norm)
         fill = palette_color(norm, ["#440154", "#31688e", "#35b779", "#fde725"])
         c.setFillColor(fill); c.setStrokeColor(colors.white); c.setLineWidth(0.8); c.circle(xx, yy, radius, stroke=1, fill=1)
         brightness = fill.red * 0.299 + fill.green * 0.587 + fill.blue * 0.114
@@ -961,11 +1007,12 @@ RENDERERS: dict[str, Callable[[], tuple[Path, tuple[float, float]]]] = {
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
+    add_run_dir_argument(parser)
     parser.add_argument("--only", nargs="*", choices=sorted(RENDERERS), help="Render only selected figure basenames")
     parser.add_argument("--pdf-only", action="store_true", help="Do not create PNG copies with sips")
     parser.add_argument("--dpi", type=int, default=300, help="PNG rasterisation dpi (default: 300)")
     parser.add_argument("--final", action="store_true", help="Render clean figures without stage watermark/status text")
-    parser.add_argument("--output-dir", type=Path, help="Output directory (default: project figures_v4_rng_stabilized)")
+    parser.add_argument("--output-dir", type=Path, help="Output directory (default: RUN_DIR/figures/all)")
     return parser.parse_args()
 
 
@@ -980,10 +1027,11 @@ def main() -> None:
     completed: list[str] = []
     for name in names:
         pdf_path, inches = RENDERERS[name]()
+        made_png = False
         if not args.pdf_only:
-            pdf_to_png(pdf_path, inches[0], inches[1], args.dpi)
+            made_png = pdf_to_png(pdf_path, inches[0], inches[1], args.dpi)
         completed.append(name)
-        print(f"Rendered {name}.pdf" + ("" if args.pdf_only else f" and {name}.png"))
+        print(f"Rendered {name}.pdf" + (f" and {name}.png" if made_png else ""))
     print(f"Completed {len(completed)} factor-sensitive figure(s) in {FIGURES}")
 
 

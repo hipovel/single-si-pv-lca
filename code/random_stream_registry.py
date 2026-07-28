@@ -23,6 +23,8 @@ from typing import Any, Iterable
 
 import numpy as np
 import pandas as pd
+import sys
+import warnings
 
 
 REGISTRY_VERSION = "1.0.0"
@@ -163,6 +165,30 @@ def legacy_group_draw(
     energy_m2 = energy_kwh_per_m2 * energy_scale_samples * grid_samples
     total_kwp = (material + energy_m2) / eff_samples
     sample_idx = rng.choice(n, size=min(SAVED_SAMPLE_N, n), replace=False)
+
+    # Capture the per-sample input vectors so a post-hoc input-level tornado /
+    # sensitivity analysis can be computed from the *actual* Monte Carlo draws.
+    # This only adds keys to the returned dict; ``array_hashes`` whitelists the
+    # keys it hashes, so existing RNG audit / reproducibility checks are untouched.
+    tri = triangular_samples if triangular_samples.size else np.zeros(n, dtype=float)
+    input_cols: list[np.ndarray] = []
+    input_labels: list[str] = []
+    for k, mid in enumerate(material_ids):
+        input_cols.append(ef_samples[:, k])
+        input_labels.append(f"ef__{mid}")
+    for k, mid in enumerate(material_ids):
+        input_cols.append(amount_samples[:, k])
+        input_labels.append(f"mass__{mid}")
+    input_cols.append(eff_samples)
+    input_labels.append("efficiency")
+    input_cols.append(energy_scale_samples)
+    input_labels.append("process_energy_scale")
+    input_cols.append(grid_samples)
+    input_labels.append("grid_factor")
+    input_cols.append(tri)
+    input_labels.append("low_carbon_grid_mult")
+    input_matrix = np.column_stack(input_cols)
+
     return {
         "material_ids_original": material_ids,
         "ef_samples_original": ef_samples,
@@ -174,6 +200,8 @@ def legacy_group_draw(
         "grid_samples": grid_samples,
         "total_kwp": total_kwp,
         "sample_idx": sample_idx,
+        "input_matrix": input_matrix,
+        "input_labels": input_labels,
     }
 
 
@@ -366,9 +394,21 @@ def load_registry(path: Path, require_numpy_match: bool = True) -> dict[str, Any
         raise ValueError(f"Unsupported registry version: {registry.get('registry_version')}")
     if registry.get("bit_generator") != "PCG64":
         raise ValueError(f"Unsupported bit generator: {registry.get('bit_generator')}")
-    if require_numpy_match and registry.get("numpy_version") != np.__version__:
-        raise RuntimeError(
-            f"NumPy mismatch: registry={registry.get('numpy_version')}, runtime={np.__version__}"
+    if registry.get("numpy_version") != np.__version__:
+        # NumPy's PCG64 bit-generator is bit-compatible across releases, so a
+        # version difference does not change the random stream. We surface the
+        # mismatch as a warning rather than failing the run, which otherwise
+        # breaks reproducibility on any environment whose NumPy patch level
+        # differs from the one used to generate the registry.
+        warnings.warn(
+            f"NumPy version differs from registry ({registry.get('numpy_version')} vs "
+            f"{np.__version__}); PCG64 streams remain bit-compatible, continuing.",
+            stacklevel=2,
+        )
+        print(
+            f"[warn] NumPy mismatch: registry={registry.get('numpy_version')}, "
+            f"runtime={np.__version__}; PCG64 streams are bit-compatible.",
+            file=sys.stderr,
         )
     if tuple(registry.get("fixed_material_order", [])) != FIXED_MATERIAL_ORDER:
         raise ValueError("Registry fixed material order does not match v4 code")

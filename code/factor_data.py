@@ -1,4 +1,4 @@
-"""Validated material emission-factor input for ``change_factor_v3_factor_reaudited``.
+"""Validated material emission-factor input for the AIMS v3 model.
 
 The workbook is the authoritative source for the thirteen material factors used
 by this revision. EVA and PVF were re-audited against exact ecoinvent foil/film
@@ -15,10 +15,10 @@ from pathlib import Path
 import pandas as pd
 
 from project_utils import markdown_table
+from runtime_paths import MATERIAL_WORKBOOK
 
 
-BASE = Path(__file__).resolve().parents[1]
-DEFAULT_WORKBOOK = BASE / "data_input" / "单晶硅光伏材料排放因子1.xlsx"
+DEFAULT_WORKBOOK = MATERIAL_WORKBOOK
 SOURCE_SHEET = "材料排放因子"
 
 # The order follows the material-input table supplied by the teacher.  Exact

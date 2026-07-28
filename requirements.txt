@@ -1,9 +1,10 @@
-matplotlib
-numpy
-openpyxl
-pandas
-pypdf
-reportlab
-requests
-seaborn
-
+# Python 3.11-3.12; use requirements-lock.txt for the audited environment.
+matplotlib>=3.5,<4
+numpy>=1.24,<3
+openpyxl>=3.0,<4
+pandas>=2.0,<3
+pypdf>=4.0,<5
+PyMuPDF>=1.24,<2
+reportlab>=4.0,<5
+requests>=2.25,<3
+seaborn>=0.12,<1

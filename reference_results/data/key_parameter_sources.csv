@@ -1,0 +1,12 @@
+parameter_category,value_or_treatment,source_or_basis,parameter_status
+Mono-Si module BOM,"Silicon, glass, aluminium frame, EVA, PET, PVF, metals in kg/m2",IEA PVPS Task 12 LCI spreadsheet,database inventory
+Foreground process electricity,"Polysilicon, CZ ingot, wafering, cell and module assembly electricity",IEA PVPS Task 12 LCI spreadsheet,database inventory
+Default module efficiency,"19.5%, equivalent to 0.195 kWp/m2",IEA PVPS Task 12 BOM,database parameter
+Provincial grid CO2 factors,2023 national and provincial kgCO2/kWh,Ministry of Ecology and Environment and National Bureau of Statistics of China,official data
+Solar irradiation and temperature,2014-2023 monthly ALLSKY_SFC_SW_DWN and T2M,NASA POWER API,remote-sensing/reanalysis data
+Performance ratio,0.80,screening engineering assumption,assumption
+Lifetime and degradation,25 years and 0.45% annual degradation,screening LCA assumption,assumption
+PERC TOPCon HJT route parameters,"efficiency, silicon scale, silver mg/W, process-energy scale",ITRPV/Fraunhofer ISE public roadmap information,proxy
+Baseline material factors,ecoinvent 3.9.1 Cutoff factors characterized with IPCC 2021 GWP100 from openLCA query,Licensed user-supplied workbook; source-level factor tables are not redistributed,database-derived factor set
+China-adjusted material factors,coal-sensitive silicon aluminium and China glass proxies,public literature and scenario assumptions,proxy
+Low-carbon material factors,low-carbon silicon recycled aluminium low-carbon glass and green manufacturing power,REC/Elkem public information IAI recycling information scenario assumptions,proxy

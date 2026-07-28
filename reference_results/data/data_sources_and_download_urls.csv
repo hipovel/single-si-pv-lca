@@ -1,0 +1,5 @@
+﻿dataset,publisher,year,used_for,download_url
+IEA PVPS Task 12 LCI spreadsheet,IEA PVPS Task 12,2020,Material bill of materials and process electricity demand,https://iea-pvps.org/wp-content/uploads/2020/12/PVPS-Task12-19_2020_EcoSpold_LCI-PV-supplyChains-CC-BY-NC-SA-4.0.xlsx
+IEA PVPS Task 12 LCI report,IEA PVPS Task 12,2020,Method background and LCI documentation,https://iea-pvps.org/wp-content/uploads/2020/12/IEA-PVPS-LCI-report-2020.pdf
+2023 power CO2 emission factors,Ministry of Ecology and Environment; National Bureau of Statistics of China,2025,"National, regional and provincial electricity CO2 factors",https://www.mee.gov.cn/xxgk2018/xxgk/xxgk01/202512/W020251231726284332528.pdf
+Material emission factors,ecoinvent 3.9.1 via openLCA query,2026,Thirteen material emission factors; Cutoff; IPCC 2021 GWP100,Licensed user-supplied input; not redistributed in the public repository

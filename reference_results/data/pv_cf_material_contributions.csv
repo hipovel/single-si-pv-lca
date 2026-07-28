@@ -1,0 +1,14 @@
+﻿stage,material_id,material_name,kg_per_m2,kgCO2e_per_m2,kgCO2e_per_kWp,data_quality,note
+wafer_semiconductor,silicon_pv_mix,"silicon, production mix, photovoltaics, at plant",0.573498,31.83036034707916,163.2326171645085,高,[精确材料－生产过程; 可靠性高] 采用老师推荐的改良西门子法太阳能级硅；数据库无中国生产过程，使用RoW。
+frame,aluminium_alloy_frame,"aluminium alloy, AlMg3, at plant",2.125,16.42862868645509,84.24937787925688,中,[材料代理; 可靠性中] 采用老师指定的AlMg3合金代理；不含边框挤压、阳极氧化、切割和装配。
+glass,solar_glass,"solar glass, low-iron, at regional storage",8.8125,9.896909522123094,50.753382164733814,高,[精确材料－市场过程; 可靠性高] 精确匹配低铁太阳能玻璃，采用全球市场/区域储存阶段。
+encapsulant,eva,"ethylvinylacetate, foil, at plant",0.875,2.7370135483488434,14.035966914609453,高,[精确材料－生产过程; 可靠性高] 采用RoW乙烯－醋酸乙烯共聚物薄膜生产过程，精确匹配老师PDF的EVA foil优先过程；过程UUID：28fbf432-15b5-3668-9f8d-1539c7025f0a。
+backsheet,pvf,"polyvinylfluoride film, at plant",0.111875,2.295406314485178,11.771314433257324,高,[精确材料－生产过程; 可靠性高] 采用RoW聚氟乙烯薄膜生产过程，精确匹配老师PDF的PVF film优先过程；过程UUID：b9378f30-a36a-31a5-baac-7a05201f0870。
+cell_metallization,silver,"silver, at regional storage",0.003348,1.5320235473749715,7.856531012179341,高,[精确材料－市场过程; 可靠性高] 采用全球银市场过程；单位因子较高，但最终贡献仍取决于实际用量。
+backsheet,pet,"polyethylene terephthalate, granulate, amorphous, at plant",0.345625,1.092468908106368,5.602404656955733,高,[精确树脂－生产过程; 可靠性高] 采用原生无定形PET粒料；不包含粒料到光伏背板薄膜的加工。
+cell_metallization,aluminium_primary_paste,"aluminium, primary, at plant",0.041882,0.9825402543563855,5.038667971058387,低,[高不确定性代理; 可靠性低] 本行表示铝浆中0.041882 kg/m²的原铝组分，采用中国原铝锭因子；不是整浆因子，不含制粉、粘结剂、溶剂和配浆。
+metals,copper,"copper, at regional storage",0.1025,0.7036115688270402,3.6082644555232832,高,[精确材料－市场过程; 可靠性高] 采用全球阴极铜市场过程，代表精炼铜的一般供应组合。
+sealant,silicone,"silicone product, at plant",0.121875,0.39043841699841225,2.00224829229955,中,[通用产品－生产过程; 可靠性中] 采用通用有机硅产品过程；不是光伏专用密封胶。
+metals,tin,"tin, at regional storage",0.012875,0.13358596926921437,0.6850562526626378,高,[精确材料－市场过程; 可靠性高] 采用全球锡市场过程，符合区域储存阶段的查询思路。
+plastics,hdpe,"polyethylene, HDPE, granulate, at plant",0.02375,0.05509624274215608,0.2825448345751594,高,[精确树脂－生产过程; 可靠性高] 采用原生高密度聚乙烯粒料生产过程；不含后续成型。
+metals,lead,"lead, at regional storage",0.000968,0.00130776616536987,0.006706493155742923,高,[精确材料－市场过程; 可靠性高] 采用全球铅市场过程，符合区域储存阶段的查询思路。

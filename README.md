@@ -1,58 +1,113 @@
-# 单晶硅光伏组件碳足迹完整项目包 v5.7
+# Single-crystalline silicon PV LCA
 
-本项目从作者上传的 `v5_6_complete_project.zip` 建立独立副本。论文以其中 `paper/` 的黑字最新版为内容底稿；v5.7 不改写论文内容，只整理单文件 LaTeX 的章节结构、让一级章节和参考文献分别另起一页，并修复正式 PDF、TeXPage、说明和校验和之间的版本对齐。
+Public reproducibility package for the AIMS Environmental Science manuscript
+on manufacturing-attributed generation carbon intensity of framed
+single-crystalline silicon photovoltaic modules.
 
-## 目录
+## What is included
 
-- `paper/`：v5.7 正式单文件 XeLaTeX 源文件、PDF和构建日志。
-- `texpage/`：TeXPage 最小导入目录，包含主 TeX 和5张正文 PDF。
-- `figures_publication_v5_4/`：论文实际引用的5张正式图。
-- `figures/`：核心模型可重新生成的完整图形输出。
-- `code/`：模型、情景、Monte Carlo、绘图及验收代码。
-- `data_input/`、`data_raw/`、`data_processed/`：输入、原始数据、模型结果和审计资料。
-- `docs/`：v5.6上传包核验、v5.7章节分页说明、验收结果及历史资料。
+- `code/`: calculation, Monte Carlo, sensitivity, plotting and validation code.
+- `config/`: fixed PCG64 random-stream registry for the nine
+  technology-by-factor-scenario combinations.
+- `inputs/nasa_power/`: 31 cached NASA POWER responses used by the regional
+  analysis.
+- `reference_results/data/`: audited, publication-level summary outputs.
+- `reference_results/figures/`: the six accepted manuscript figures.
+- `docs/`: English and Chinese reproduction guides.
+- `runs/`: isolated destination for user-generated outputs.
 
-## Data sources
-本仓库仅提供研究程序和论文图件。组件清单与工艺电力来源于IEA PVPS Task 12，省级电力因子来源于生态环境部和国家统计局，太阳辐照数据来源于NASA POWER，材料排放因子通过openLCA查询ecoinvent 3.9.1 Cutoff获得。
-由于数据库许可和项目授权限制，原始数据、材料因子工作簿及中间计算结果未上传。
+The journal manuscript, TeXPage files, full Monte Carlo draws, internal audit
+reports and third-party source documents are intentionally not part of this
+public code repository.
 
-## 论文编译
+Some internal source comments and deterministic PDF metadata still identify
+the calculation core as `AIMS v3`. This is intentional: manuscript package v4
+changed editorial tables and one visible figure annotation, while the
+validated numerical model remained the v3 calculation core.
 
-```bash
-cd paper
-xelatex -interaction=nonstopmode -halt-on-error single_si_pv_carbon_footprint_paper_v5_7.tex
-xelatex -interaction=nonstopmode -halt-on-error single_si_pv_carbon_footprint_paper_v5_7.tex
+## Licensed material-factor input
+
+The model uses 13 material emission factors derived from an authorized
+ecoinvent 3.9.1 Cutoff/openLCA workflow. The source workbook is not
+redistributed here.
+
+To perform a complete numerical reproduction, an authorized user must place
+the workbook at:
+
+```text
+inputs/single_si_pv_material_emission_factors.xlsx
 ```
 
-编译器必须选择 XeLaTeX。参考文献已经写在主 TeX 中，不需要 `.bib` 或 `.bst`。
+See `inputs/README.md` for the required file role and restrictions. Without
+this licensed input, the repository remains suitable for code inspection,
+public-file integrity checks and review of the supplied summary results, but
+`preflight.py` and the full pipeline are expected to stop at the material
+workbook check.
 
-标题、摘要和关键词保持连续。引言、数据来源与研究边界、方法、制造端模型参数、结果与分析、讨论、结论以及参考文献均从新页开始；小节不强制分页。
+## Environment
 
-## TeXPage
-
-上传 `texpage/` 中的主 TeX 和 `figures/`，将 `single_si_pv_carbon_footprint_paper_v5_7.tex` 设置为主文件，选择 XeLaTeX并连续编译两遍。
-
-## 核心模型复现
-
-在项目根目录运行：
+The audited environment uses Python 3.12:
 
 ```bash
-python code/build_pv_cf_model.py
-python code/advanced_lca_scenarios.py
-python code/render_figures_reportlab.py --final --output-dir figures --dpi 300
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -r requirements-lock.txt
 ```
 
-日常完整性验收使用：
+Use `requirements.txt` instead when compatible version ranges are preferred.
+
+## Complete reproduction with an authorized workbook
+
+After placing the workbook at the required path:
 
 ```bash
-python code/validate_v5_7_package.py
+python code/preflight.py --run-dir runs/manual_review
+
+python run_pipeline.py \
+  --run-dir runs/full_review \
+  --offline
 ```
 
-`validate_v4_rng_stabilized.py`、`run_rng_reproducibility_tests.py` 和 `validate_v5_4_package.py` 是历史迁移审计脚本，分别依赖包外旧版本目录或旧主文件名；为保持历史审计逻辑，本版不改写这些脚本，也不把它们作为 v5.7 的独立验收入口。
+Expected validation status for the complete authorized workflow:
 
-## 内容保持原则
+```text
+6/6 preflight checks passed
+23/23 reproduction checks passed
+```
 
-- 当前 `paper/` 主 TeX 是唯一权威来源。
-- v5.7 的新增注释和 `\clearpage` 只改变源码可读性与章节分页。
-- 论文文字、数字、图表、公式和引用内容与作者当前 v5.6 主 TeX一致。
-- `\showadditionsfalse` 保持启用，现有 `\vadd{}` 内容以黑色输出。
+All generated files are written under the selected `runs/` directory. The
+pipeline does not overwrite `reference_results/`.
+
+For individual program roles and manual commands, see:
+
+- `docs/RUN_GUIDE_EN.md`
+- `docs/RUN_GUIDE_ZH.md`
+- `docs/MANUAL_REPRODUCTION_ISOLATED_ZH.md`
+
+## Public-package integrity
+
+`PUBLIC_SHA256SUMS.txt` covers every distributed file except itself. On macOS
+or Linux:
+
+```bash
+shasum -a 256 -c PUBLIC_SHA256SUMS.txt
+```
+
+## Data and scope notes
+
+- NASA POWER calculations use the bundled 2014--2023 monthly cache and should
+  normally be run with `--offline`.
+- The reference results include 31 use regions, a 30-by-31 production--use
+  matrix, nine route/scenario combinations and Monte Carlo summary statistics.
+- Full Monte Carlo draws are reproducible from code but are not stored in the
+  Git history.
+- URLs and provenance descriptions for public data sources are included in
+  `reference_results/data/`.
+
+## License and citation
+
+No software or data reuse license is granted by this repository at present.
+Code ownership and the final open-source license must be confirmed by the
+authors and their institution before reuse beyond inspection and academic
+review. Third-party data remain subject to their original licenses.

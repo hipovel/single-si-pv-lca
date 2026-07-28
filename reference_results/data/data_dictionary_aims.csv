@@ -1,0 +1,8 @@
+file_or_pattern,column_or_item,meaning,scope_note
+production_use_lifecycle_carbon_intensity_matrix.csv,life_cycle_gCO2e_kWh,Manufacturing-attributed generation intensity in g CO2e/kWh,The column name is retained for backward compatibility but does not represent complete PV power-plant life-cycle emissions
+same_province_lifecycle_carbon_intensity.csv,life_cycle_gCO2e_kWh,Same-province manufacturing-attributed generation intensity in g CO2e/kWh,The numerator is cradle-to-gate module manufacturing footprint only
+same_province_ci_uncertainty.csv,p5/p50/p95,Monte Carlo interval for same-province manufacturing-attributed generation intensity,Central values in the manuscript table are deterministic CI values unless explicitly labelled P50
+technology_factor_ci_uncertainty.csv,p5/p50/p95,Screening uncertainty table for technology/factor combinations and provincial generation intensity,Uses the same generation-side assumptions as the reference same-province calculation and should not be read as route-specific plant LCA
+mc_samples_*.csv,rows,Downsampled saved Monte Carlo output rows for compact review,Full 20000-row input vectors are stored in monte_carlo_samples_v4/mc_inputs_*.csv
+monte_carlo_samples_v4/mc_inputs_*.csv,rows,Full 20000-row Monte Carlo input vectors for each route/factor scenario,Used for sensitivity and audit reproducibility
+process_energy_boundary_audit.csv,polysilicon_siemens,Excluded foreground electricity row,Excluded because the ecoinvent solar-grade silicon factor already includes upstream Siemens-process energy

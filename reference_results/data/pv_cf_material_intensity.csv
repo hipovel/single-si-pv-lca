@@ -1,0 +1,14 @@
+﻿material_id,material_name,stage,kg_per_m2,kg_per_kWp
+silicon_pv_mix,"silicon, production mix, photovoltaics, at plant",wafer_semiconductor,0.573498,2.941015384615384
+aluminium_primary_paste,"aluminium, primary, at plant",cell_metallization,0.041882,0.2147794871794872
+copper,"copper, at regional storage",metals,0.1025,0.5256410256410255
+lead,"lead, at regional storage",metals,0.000968,0.004964102564102564
+silver,"silver, at regional storage",cell_metallization,0.003348,0.017169230769230766
+tin,"tin, at regional storage",metals,0.012875,0.06602564102564101
+eva,"ethylvinylacetate, foil, at plant",encapsulant,0.875,4.487179487179487
+pvf,"polyvinylfluoride film, at plant",backsheet,0.111875,0.5737179487179487
+pet,"polyethylene terephthalate, granulate, amorphous, at plant",backsheet,0.345625,1.7724358974358974
+hdpe,"polyethylene, HDPE, granulate, at plant",plastics,0.02375,0.12179487179487179
+silicone,"silicone product, at plant",sealant,0.121875,0.625
+solar_glass,"solar glass, low-iron, at regional storage",glass,8.8125,45.19230769230769
+aluminium_alloy_frame,"aluminium alloy, AlMg3, at plant",frame,2.125,10.897435897435898

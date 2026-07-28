@@ -1,0 +1,419 @@
+{
+  "base_seed": 42,
+  "bit_generator": "PCG64",
+  "extraction_time": "2026-07-18T07:54:25-04:00",
+  "fixed_material_order": [
+    "silicon_pv_mix",
+    "aluminium_alloy_frame",
+    "solar_glass",
+    "eva",
+    "pvf",
+    "pet",
+    "hdpe",
+    "silicone",
+    "copper",
+    "silver",
+    "tin",
+    "lead",
+    "aluminium_primary_paste"
+  ],
+  "groups": [
+    {
+      "current_scenario_name": "Ecoinvent_3_9_1_Cutoff",
+      "current_technology_name": "HJT",
+      "original_material_order": [
+        "silicon_pv_mix",
+        "aluminium_primary_paste",
+        "copper",
+        "lead",
+        "silver",
+        "tin",
+        "eva",
+        "pvf",
+        "pet",
+        "hdpe",
+        "silicone",
+        "solar_glass",
+        "aluminium_alloy_frame"
+      ],
+      "original_scenario_name": "Baseline_openLCA_proxy",
+      "original_technology_name": "HJT",
+      "position": 1,
+      "rng_start_state": {
+        "bit_generator": "PCG64",
+        "has_uint32": 0,
+        "state": {
+          "inc": 332724090758049132448979897138935081983,
+          "state": 274674114334540486603088602300644985544
+        },
+        "uinteger": 0
+      },
+      "rng_start_state_sha256": "f7eeadec4bb6327d9c1e417fbdb8433721abcc3f1c62a370fd34905c51973c03",
+      "scenario_id": "ecoinvent",
+      "technology_id": "hjt"
+    },
+    {
+      "current_scenario_name": "China_adjusted_literature",
+      "current_technology_name": "HJT",
+      "original_material_order": [
+        "silicon_pv_mix",
+        "aluminium_primary_paste",
+        "copper",
+        "lead",
+        "silver",
+        "tin",
+        "eva",
+        "pvf",
+        "pet",
+        "hdpe",
+        "silicone",
+        "solar_glass",
+        "aluminium_alloy_frame"
+      ],
+      "original_scenario_name": "China_adjusted_literature",
+      "original_technology_name": "HJT",
+      "position": 2,
+      "rng_start_state": {
+        "bit_generator": "PCG64",
+        "has_uint32": 0,
+        "state": {
+          "inc": 332724090758049132448979897138935081983,
+          "state": 138330892973233072665702302567472274870
+        },
+        "uinteger": 1164494794
+      },
+      "rng_start_state_sha256": "d38bb40f884701f4743c44c7a2db97fc4814f30425bf17d9ea0314b6ec4f3f45",
+      "scenario_id": "china_adjusted",
+      "technology_id": "hjt"
+    },
+    {
+      "current_scenario_name": "Low_carbon_scenario",
+      "current_technology_name": "HJT",
+      "original_material_order": [
+        "silicon_pv_mix",
+        "aluminium_primary_paste",
+        "copper",
+        "lead",
+        "silver",
+        "tin",
+        "eva",
+        "pvf",
+        "pet",
+        "hdpe",
+        "silicone",
+        "solar_glass",
+        "aluminium_alloy_frame"
+      ],
+      "original_scenario_name": "Low_carbon_scenario",
+      "original_technology_name": "HJT",
+      "position": 3,
+      "rng_start_state": {
+        "bit_generator": "PCG64",
+        "has_uint32": 0,
+        "state": {
+          "inc": 332724090758049132448979897138935081983,
+          "state": 199727927964681032876454521695486937062
+        },
+        "uinteger": 4146558594
+      },
+      "rng_start_state_sha256": "4c4e073afc2a1dbeabfdee17f4d00c025f6b82a24b27091148350851df104184",
+      "scenario_id": "low_carbon",
+      "technology_id": "hjt"
+    },
+    {
+      "current_scenario_name": "Ecoinvent_3_9_1_Cutoff",
+      "current_technology_name": "PERC",
+      "original_material_order": [
+        "silicon_pv_mix",
+        "aluminium_primary_paste",
+        "copper",
+        "lead",
+        "silver",
+        "tin",
+        "eva",
+        "pvf",
+        "pet",
+        "hdpe",
+        "silicone",
+        "solar_glass",
+        "aluminium_alloy_frame"
+      ],
+      "original_scenario_name": "Baseline_openLCA_proxy",
+      "original_technology_name": "PERC",
+      "position": 4,
+      "rng_start_state": {
+        "bit_generator": "PCG64",
+        "has_uint32": 0,
+        "state": {
+          "inc": 332724090758049132448979897138935081983,
+          "state": 288961320612932217883920780035835628913
+        },
+        "uinteger": 1783635976
+      },
+      "rng_start_state_sha256": "5656182ae208c2a0e3f0b8509dc3bda8249ddb6450581b122a0a41321a909ceb",
+      "scenario_id": "ecoinvent",
+      "technology_id": "perc"
+    },
+    {
+      "current_scenario_name": "China_adjusted_literature",
+      "current_technology_name": "PERC",
+      "original_material_order": [
+        "silicon_pv_mix",
+        "aluminium_primary_paste",
+        "copper",
+        "lead",
+        "silver",
+        "tin",
+        "eva",
+        "pvf",
+        "pet",
+        "hdpe",
+        "silicone",
+        "solar_glass",
+        "aluminium_alloy_frame"
+      ],
+      "original_scenario_name": "China_adjusted_literature",
+      "original_technology_name": "PERC",
+      "position": 5,
+      "rng_start_state": {
+        "bit_generator": "PCG64",
+        "has_uint32": 0,
+        "state": {
+          "inc": 332724090758049132448979897138935081983,
+          "state": 35363318395951521387239882226785845226
+        },
+        "uinteger": 1260048523
+      },
+      "rng_start_state_sha256": "05682f351665b7a17e6a590915c8555a3c387e36ec0ba36217de707c3b27342d",
+      "scenario_id": "china_adjusted",
+      "technology_id": "perc"
+    },
+    {
+      "current_scenario_name": "Low_carbon_scenario",
+      "current_technology_name": "PERC",
+      "original_material_order": [
+        "silicon_pv_mix",
+        "aluminium_primary_paste",
+        "copper",
+        "lead",
+        "silver",
+        "tin",
+        "eva",
+        "pvf",
+        "pet",
+        "hdpe",
+        "silicone",
+        "solar_glass",
+        "aluminium_alloy_frame"
+      ],
+      "original_scenario_name": "Low_carbon_scenario",
+      "original_technology_name": "PERC",
+      "position": 6,
+      "rng_start_state": {
+        "bit_generator": "PCG64",
+        "has_uint32": 0,
+        "state": {
+          "inc": 332724090758049132448979897138935081983,
+          "state": 328669958234621119111117311027512653599
+        },
+        "uinteger": 2759149499
+      },
+      "rng_start_state_sha256": "1f210cfd9c80ddef215c2f350473ce0850f2b13dd81b4d58e3217a737ad9c078",
+      "scenario_id": "low_carbon",
+      "technology_id": "perc"
+    },
+    {
+      "current_scenario_name": "Ecoinvent_3_9_1_Cutoff",
+      "current_technology_name": "TOPCon",
+      "original_material_order": [
+        "silicon_pv_mix",
+        "aluminium_primary_paste",
+        "copper",
+        "lead",
+        "silver",
+        "tin",
+        "eva",
+        "pvf",
+        "pet",
+        "hdpe",
+        "silicone",
+        "solar_glass",
+        "aluminium_alloy_frame"
+      ],
+      "original_scenario_name": "Baseline_openLCA_proxy",
+      "original_technology_name": "TOPCon",
+      "position": 7,
+      "rng_start_state": {
+        "bit_generator": "PCG64",
+        "has_uint32": 0,
+        "state": {
+          "inc": 332724090758049132448979897138935081983,
+          "state": 252376023408771532903239864422527811977
+        },
+        "uinteger": 1180676173
+      },
+      "rng_start_state_sha256": "ff71c22451449853d46d7045fb8fa631438fe3d31796b7a14f3a52ae2ac8c699",
+      "scenario_id": "ecoinvent",
+      "technology_id": "topcon"
+    },
+    {
+      "current_scenario_name": "China_adjusted_literature",
+      "current_technology_name": "TOPCon",
+      "original_material_order": [
+        "silicon_pv_mix",
+        "aluminium_primary_paste",
+        "copper",
+        "lead",
+        "silver",
+        "tin",
+        "eva",
+        "pvf",
+        "pet",
+        "hdpe",
+        "silicone",
+        "solar_glass",
+        "aluminium_alloy_frame"
+      ],
+      "original_scenario_name": "China_adjusted_literature",
+      "original_technology_name": "TOPCon",
+      "position": 8,
+      "rng_start_state": {
+        "bit_generator": "PCG64",
+        "has_uint32": 0,
+        "state": {
+          "inc": 332724090758049132448979897138935081983,
+          "state": 124701068188958913991909472737670413225
+        },
+        "uinteger": 161975108
+      },
+      "rng_start_state_sha256": "d466c952724a17261115f32b94d4ee877f42bff40701b9d41f7be8ae12ef3314",
+      "scenario_id": "china_adjusted",
+      "technology_id": "topcon"
+    },
+    {
+      "current_scenario_name": "Low_carbon_scenario",
+      "current_technology_name": "TOPCon",
+      "original_material_order": [
+        "silicon_pv_mix",
+        "aluminium_primary_paste",
+        "copper",
+        "lead",
+        "silver",
+        "tin",
+        "eva",
+        "pvf",
+        "pet",
+        "hdpe",
+        "silicone",
+        "solar_glass",
+        "aluminium_alloy_frame"
+      ],
+      "original_scenario_name": "Low_carbon_scenario",
+      "original_technology_name": "TOPCon",
+      "position": 9,
+      "rng_start_state": {
+        "bit_generator": "PCG64",
+        "has_uint32": 0,
+        "state": {
+          "inc": 332724090758049132448979897138935081983,
+          "state": 98357739096902287088139122412437749758
+        },
+        "uinteger": 3475822640
+      },
+      "rng_start_state_sha256": "1af6aac92ed37a1a408f76bb1496265ed30efd2d351d8efd4a6795d4910678fc",
+      "scenario_id": "low_carbon",
+      "technology_id": "topcon"
+    }
+  ],
+  "n": 20000,
+  "note": "PCG64 group-start states extracted by read-only replay of the teacher project's global seed-42 Monte Carlo sequence. Formal v4 simulation binds states only by technology_id + scenario_id; display names and iteration order are non-semantic.",
+  "numpy_version": "2.3.5",
+  "original_group_order": [
+    {
+      "factor_scenario": "Baseline_openLCA_proxy",
+      "position": 1,
+      "scenario_id": "ecoinvent",
+      "technology": "HJT",
+      "technology_id": "hjt"
+    },
+    {
+      "factor_scenario": "China_adjusted_literature",
+      "position": 2,
+      "scenario_id": "china_adjusted",
+      "technology": "HJT",
+      "technology_id": "hjt"
+    },
+    {
+      "factor_scenario": "Low_carbon_scenario",
+      "position": 3,
+      "scenario_id": "low_carbon",
+      "technology": "HJT",
+      "technology_id": "hjt"
+    },
+    {
+      "factor_scenario": "Baseline_openLCA_proxy",
+      "position": 4,
+      "scenario_id": "ecoinvent",
+      "technology": "PERC",
+      "technology_id": "perc"
+    },
+    {
+      "factor_scenario": "China_adjusted_literature",
+      "position": 5,
+      "scenario_id": "china_adjusted",
+      "technology": "PERC",
+      "technology_id": "perc"
+    },
+    {
+      "factor_scenario": "Low_carbon_scenario",
+      "position": 6,
+      "scenario_id": "low_carbon",
+      "technology": "PERC",
+      "technology_id": "perc"
+    },
+    {
+      "factor_scenario": "Baseline_openLCA_proxy",
+      "position": 7,
+      "scenario_id": "ecoinvent",
+      "technology": "TOPCon",
+      "technology_id": "topcon"
+    },
+    {
+      "factor_scenario": "China_adjusted_literature",
+      "position": 8,
+      "scenario_id": "china_adjusted",
+      "technology": "TOPCon",
+      "technology_id": "topcon"
+    },
+    {
+      "factor_scenario": "Low_carbon_scenario",
+      "position": 9,
+      "scenario_id": "low_carbon",
+      "technology": "TOPCon",
+      "technology_id": "topcon"
+    }
+  ],
+  "registry_version": "1.0.0",
+  "saved_sample_n": 2500,
+  "scenario_id_mapping": {
+    "Baseline_openLCA_proxy": {
+      "current_display_name": "Ecoinvent_3_9_1_Cutoff",
+      "scenario_id": "ecoinvent"
+    },
+    "China_adjusted_literature": {
+      "current_display_name": "China_adjusted_literature",
+      "scenario_id": "china_adjusted"
+    },
+    "Low_carbon_scenario": {
+      "current_display_name": "Low_carbon_scenario",
+      "scenario_id": "low_carbon"
+    }
+  },
+  "source_project": "single_si_pv_cf_package (original local path omitted)",
+  "source_project_hash": "b70dc5d18f0cb293a6337b361a5761e83f58b5d9d660596ee0dee0653ec97ac7",
+  "technology_id_mapping": {
+    "HJT": "hjt",
+    "PERC": "perc",
+    "TOPCon": "topcon"
+  }
+}

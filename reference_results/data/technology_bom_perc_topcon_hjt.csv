@@ -1,0 +1,40 @@
+﻿material_id,material_name,stage,kg_per_m2,technology,module_efficiency,process_energy_scale,degradation_rate,technology_note,kg_per_kWp
+silicon_pv_mix,"silicon, production mix, photovoltaics, at plant",wafer_semiconductor,0.53908812,PERC,0.205,0.95,0.0055,"PERC proxy: mature p-type technology, lower silver than old IEA BOM, moderate efficiency.",2.6296981463414633
+aluminium_primary_paste,"aluminium, primary, at plant",cell_metallization,0.041882,PERC,0.205,0.95,0.0055,"PERC proxy: mature p-type technology, lower silver than old IEA BOM, moderate efficiency.",0.20430243902439027
+copper,"copper, at regional storage",metals,0.1025,PERC,0.205,0.95,0.0055,"PERC proxy: mature p-type technology, lower silver than old IEA BOM, moderate efficiency.",0.5
+lead,"lead, at regional storage",metals,0.000968,PERC,0.205,0.95,0.0055,"PERC proxy: mature p-type technology, lower silver than old IEA BOM, moderate efficiency.",0.004721951219512195
+silver,"silver, at regional storage",cell_metallization,0.00164,PERC,0.205,0.95,0.0055,"PERC proxy: mature p-type technology, lower silver than old IEA BOM, moderate efficiency.",0.008
+tin,"tin, at regional storage",metals,0.012875,PERC,0.205,0.95,0.0055,"PERC proxy: mature p-type technology, lower silver than old IEA BOM, moderate efficiency.",0.06280487804878049
+eva,"ethylvinylacetate, foil, at plant",encapsulant,0.875,PERC,0.205,0.95,0.0055,"PERC proxy: mature p-type technology, lower silver than old IEA BOM, moderate efficiency.",4.2682926829268295
+pvf,"polyvinylfluoride film, at plant",backsheet,0.111875,PERC,0.205,0.95,0.0055,"PERC proxy: mature p-type technology, lower silver than old IEA BOM, moderate efficiency.",0.5457317073170732
+pet,"polyethylene terephthalate, granulate, amorphous, at plant",backsheet,0.345625,PERC,0.205,0.95,0.0055,"PERC proxy: mature p-type technology, lower silver than old IEA BOM, moderate efficiency.",1.6859756097560978
+hdpe,"polyethylene, HDPE, granulate, at plant",plastics,0.02375,PERC,0.205,0.95,0.0055,"PERC proxy: mature p-type technology, lower silver than old IEA BOM, moderate efficiency.",0.11585365853658537
+silicone,"silicone product, at plant",sealant,0.121875,PERC,0.205,0.95,0.0055,"PERC proxy: mature p-type technology, lower silver than old IEA BOM, moderate efficiency.",0.5945121951219512
+solar_glass,"solar glass, low-iron, at regional storage",glass,8.8125,PERC,0.205,0.95,0.0055,"PERC proxy: mature p-type technology, lower silver than old IEA BOM, moderate efficiency.",42.987804878048784
+aluminium_alloy_frame,"aluminium alloy, AlMg3, at plant",frame,2.01875,PERC,0.205,0.95,0.0055,"PERC proxy: mature p-type technology, lower silver than old IEA BOM, moderate efficiency.",9.847560975609756
+silicon_pv_mix,"silicon, production mix, photovoltaics, at plant",wafer_semiconductor,0.49320827999999994,TOPCon,0.228,0.98,0.005,"TOPCon proxy: higher efficiency, thinner n-type wafer, higher silver than PERC.",2.1631942105263153
+aluminium_primary_paste,"aluminium, primary, at plant",cell_metallization,0.041882,TOPCon,0.228,0.98,0.005,"TOPCon proxy: higher efficiency, thinner n-type wafer, higher silver than PERC.",0.18369298245614035
+copper,"copper, at regional storage",metals,0.1025,TOPCon,0.228,0.98,0.005,"TOPCon proxy: higher efficiency, thinner n-type wafer, higher silver than PERC.",0.4495614035087719
+lead,"lead, at regional storage",metals,0.000968,TOPCon,0.228,0.98,0.005,"TOPCon proxy: higher efficiency, thinner n-type wafer, higher silver than PERC.",0.004245614035087719
+silver,"silver, at regional storage",cell_metallization,0.002964,TOPCon,0.228,0.98,0.005,"TOPCon proxy: higher efficiency, thinner n-type wafer, higher silver than PERC.",0.013
+tin,"tin, at regional storage",metals,0.012875,TOPCon,0.228,0.98,0.005,"TOPCon proxy: higher efficiency, thinner n-type wafer, higher silver than PERC.",0.05646929824561403
+eva,"ethylvinylacetate, foil, at plant",encapsulant,0.8574999999999999,TOPCon,0.228,0.98,0.005,"TOPCon proxy: higher efficiency, thinner n-type wafer, higher silver than PERC.",3.760964912280701
+pvf,"polyvinylfluoride film, at plant",backsheet,0.1096375,TOPCon,0.228,0.98,0.005,"TOPCon proxy: higher efficiency, thinner n-type wafer, higher silver than PERC.",0.4808662280701754
+pet,"polyethylene terephthalate, granulate, amorphous, at plant",backsheet,0.3387125,TOPCon,0.228,0.98,0.005,"TOPCon proxy: higher efficiency, thinner n-type wafer, higher silver than PERC.",1.4855811403508772
+hdpe,"polyethylene, HDPE, granulate, at plant",plastics,0.023275,TOPCon,0.228,0.98,0.005,"TOPCon proxy: higher efficiency, thinner n-type wafer, higher silver than PERC.",0.10208333333333333
+silicone,"silicone product, at plant",sealant,0.1194375,TOPCon,0.228,0.98,0.005,"TOPCon proxy: higher efficiency, thinner n-type wafer, higher silver than PERC.",0.5238486842105263
+solar_glass,"solar glass, low-iron, at regional storage",glass,8.63625,TOPCon,0.228,0.98,0.005,"TOPCon proxy: higher efficiency, thinner n-type wafer, higher silver than PERC.",37.87828947368421
+aluminium_alloy_frame,"aluminium alloy, AlMg3, at plant",frame,1.955,TOPCon,0.228,0.98,0.005,"TOPCon proxy: higher efficiency, thinner n-type wafer, higher silver than PERC.",8.574561403508772
+silicon_pv_mix,"silicon, production mix, photovoltaics, at plant",wafer_semiconductor,0.4587984,HJT,0.235,0.9,0.004,"HJT proxy: high efficiency, lower-temperature process, thin wafer, silver-intensive unless Cu substitution is used.",1.9523336170212766
+aluminium_primary_paste,"aluminium, primary, at plant",cell_metallization,0.041882,HJT,0.235,0.9,0.004,"HJT proxy: high efficiency, lower-temperature process, thin wafer, silver-intensive unless Cu substitution is used.",0.17822127659574472
+copper,"copper, at regional storage",metals,0.1025,HJT,0.235,0.9,0.004,"HJT proxy: high efficiency, lower-temperature process, thin wafer, silver-intensive unless Cu substitution is used.",0.43617021276595747
+lead,"lead, at regional storage",metals,0.000968,HJT,0.235,0.9,0.004,"HJT proxy: high efficiency, lower-temperature process, thin wafer, silver-intensive unless Cu substitution is used.",0.004119148936170213
+silver,"silver, at regional storage",cell_metallization,0.00423,HJT,0.235,0.9,0.004,"HJT proxy: high efficiency, lower-temperature process, thin wafer, silver-intensive unless Cu substitution is used.",0.018000000000000002
+tin,"tin, at regional storage",metals,0.012875,HJT,0.235,0.9,0.004,"HJT proxy: high efficiency, lower-temperature process, thin wafer, silver-intensive unless Cu substitution is used.",0.054787234042553194
+eva,"ethylvinylacetate, foil, at plant",encapsulant,0.8312499999999999,HJT,0.235,0.9,0.004,"HJT proxy: high efficiency, lower-temperature process, thin wafer, silver-intensive unless Cu substitution is used.",3.5372340425531914
+pvf,"polyvinylfluoride film, at plant",backsheet,0.10628125,HJT,0.235,0.9,0.004,"HJT proxy: high efficiency, lower-temperature process, thin wafer, silver-intensive unless Cu substitution is used.",0.45226063829787233
+pet,"polyethylene terephthalate, granulate, amorphous, at plant",backsheet,0.32834375,HJT,0.235,0.9,0.004,"HJT proxy: high efficiency, lower-temperature process, thin wafer, silver-intensive unless Cu substitution is used.",1.3972074468085107
+hdpe,"polyethylene, HDPE, granulate, at plant",plastics,0.0225625,HJT,0.235,0.9,0.004,"HJT proxy: high efficiency, lower-temperature process, thin wafer, silver-intensive unless Cu substitution is used.",0.09601063829787235
+silicone,"silicone product, at plant",sealant,0.11578124999999999,HJT,0.235,0.9,0.004,"HJT proxy: high efficiency, lower-temperature process, thin wafer, silver-intensive unless Cu substitution is used.",0.49268617021276595
+solar_glass,"solar glass, low-iron, at regional storage",glass,9.253125,HJT,0.235,0.9,0.004,"HJT proxy: high efficiency, lower-temperature process, thin wafer, silver-intensive unless Cu substitution is used.",39.37500000000001
+aluminium_alloy_frame,"aluminium alloy, AlMg3, at plant",frame,1.955,HJT,0.235,0.9,0.004,"HJT proxy: high efficiency, lower-temperature process, thin wafer, silver-intensive unless Cu substitution is used.",8.319148936170214

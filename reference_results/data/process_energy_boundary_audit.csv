@@ -1,0 +1,6 @@
+﻿process_id,process_name,electricity_demand,unit,kWh_per_m2_panel,included_v1,included_v2,boundary_status,boundary_reason,source
+polysilicon_siemens,"Solar-grade silicon, modified Siemens",49.0,kWh/kg_silicon,28.101401999999997,True,False,excluded_boundary_overlap,Excluded because the ecoinvent solar-grade silicon production factor already includes Siemens-process energy inputs.,X-SoG-Siemens
+cz_ingot,CZ single-crystalline silicon,32.0,kWh/kg_silicon,18.351936,True,True,included_downstream_process,Included because CZ ingot production is downstream of the solar-grade silicon reference product.,X-Cz-Si
+wafering,Single-Si wafering,4.761905,kWh/m2_cell,4.4543573655749995,True,True,included_downstream_process,Included because wafering is downstream of the solar-grade silicon reference product.,X-Wafer
+cell,Single-Si cell production,17.746571,kWh/m2_cell,16.600408711965,True,True,included_downstream_process,Included because cell production is downstream of the solar-grade silicon reference product.,X-Cell
+module_assembly,Framed panel assembly,13.975425,kWh/m2_panel,13.975425,True,True,included_downstream_process,Included because module assembly is downstream of the solar-grade silicon reference product.,X-Panel

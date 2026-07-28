@@ -1,0 +1,14 @@
+﻿material_id,material_name_cn,ef_value,source_unit,database_label,system_model,location,match_type,reliability,ef_unit,id_required,id_unique,value_positive,unit_valid,validation_status
+silicon_pv_mix,太阳能级硅（光伏）,55.5021296448796,kg CO2-eq/kg material,ecoinvent 3.9.1,"Allocation, cut-off by classification（截止法）",其他地区（RoW）,精确材料－生产过程,高,kg CO2-eq/kg material,True,True,True,True,PASS
+aluminium_alloy_frame,光伏铝合金边框,7.73111938186122,kg CO2-eq/kg material,ecoinvent 3.9.1,"Allocation, cut-off by classification（截止法）",其他地区（RoW）,材料代理,中,kg CO2-eq/kg material,True,True,True,True,PASS
+solar_glass,低铁太阳能玻璃,1.12305356279411,kg CO2-eq/kg material,ecoinvent 3.9.1,"Allocation, cut-off by classification（截止法）",全球（GLO）,精确材料－市场过程,高,kg CO2-eq/kg material,True,True,True,True,PASS
+eva,EVA封装材料,3.1280154838272494,kg CO2-eq/kg material,ecoinvent 3.9.1,"Allocation, cut-off by classification（截止法）",其他地区（RoW）,精确材料－生产过程,高,kg CO2-eq/kg material,True,True,True,True,PASS
+pvf,PVF背板膜,20.517598341766956,kg CO2-eq/kg material,ecoinvent 3.9.1,"Allocation, cut-off by classification（截止法）",其他地区（RoW）,精确材料－生产过程,高,kg CO2-eq/kg material,True,True,True,True,PASS
+pet,PET材料,3.1608503670347,kg CO2-eq/kg material,ecoinvent 3.9.1,"Allocation, cut-off by classification（截止法）",其他地区（RoW）,精确树脂－生产过程,高,kg CO2-eq/kg material,True,True,True,True,PASS
+hdpe,HDPE材料,2.31984179966973,kg CO2-eq/kg material,ecoinvent 3.9.1,"Allocation, cut-off by classification（截止法）",其他地区（RoW）,精确树脂－生产过程,高,kg CO2-eq/kg material,True,True,True,True,PASS
+silicone,有机硅/硅酮材料,3.20359726767928,kg CO2-eq/kg material,ecoinvent 3.9.1,"Allocation, cut-off by classification（截止法）",其他地区（RoW）,通用产品－生产过程,中,kg CO2-eq/kg material,True,True,True,True,PASS
+copper,阴极铜,6.86450311050771,kg CO2-eq/kg material,ecoinvent 3.9.1,"Allocation, cut-off by classification（截止法）",全球（GLO）,精确材料－市场过程,高,kg CO2-eq/kg material,True,True,True,True,PASS
+silver,银,457.593652143062,kg CO2-eq/kg material,ecoinvent 3.9.1,"Allocation, cut-off by classification（截止法）",全球（GLO）,精确材料－市场过程,高,kg CO2-eq/kg material,True,True,True,True,PASS
+tin,锡,10.3756092636283,kg CO2-eq/kg material,ecoinvent 3.9.1,"Allocation, cut-off by classification（截止法）",全球（GLO）,精确材料－市场过程,高,kg CO2-eq/kg material,True,True,True,True,PASS
+lead,铅,1.35099810472094,kg CO2-eq/kg material,ecoinvent 3.9.1,"Allocation, cut-off by classification（截止法）",全球（GLO）,精确材料－市场过程,高,kg CO2-eq/kg material,True,True,True,True,PASS
+aluminium_primary_paste,铝浆中的原铝组分,23.4597262393483,kg CO2-eq/kg material,ecoinvent 3.9.1,"Allocation, cut-off by classification（截止法）",中国（CN）,高不确定性代理,低,kg CO2-eq/kg material,True,True,True,True,PASS

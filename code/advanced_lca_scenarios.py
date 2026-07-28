@@ -7,7 +7,7 @@ import pandas as pd
 
 from build_pv_cf_model import included_process_energy
 from factor_data import load_material_factors
-from project_utils import markdown_table
+from project_utils import LOW_CARBON_GRID_RESIDUAL, markdown_table
 from random_stream_registry import (
     BASE_SEED,
     CANONICAL_CASES,
@@ -21,12 +21,19 @@ from random_stream_registry import (
     summarize_draw,
 )
 from scenario_ordering import FACTOR_SCENARIO_ORDER, TECHNOLOGY_ORDER, sort_technology_scenarios
+from runtime_paths import (
+    PACKAGE_ROOT,
+    PROCESSED as RUN_PROCESSED,
+    RANDOM_STREAM_REGISTRY,
+    RUN_DOCS,
+    RUN_FIGURES,
+)
 
 
-BASE = Path(__file__).resolve().parents[1]
-PROCESSED = BASE / "data_processed"
-FIGURES = BASE / "figures_v4_rng_stabilized"
-DOCS = BASE / "docs"
+BASE = PACKAGE_ROOT
+PROCESSED = RUN_PROCESSED
+FIGURES = RUN_FIGURES / "intermediate"
+DOCS = RUN_DOCS
 for directory in [PROCESSED, FIGURES, DOCS]:
     directory.mkdir(parents=True, exist_ok=True)
 
@@ -35,7 +42,7 @@ BASE_EFF = 0.195
 BASE_CELL_AREA = 0.935415
 ECOINVENT_SCENARIO = FACTOR_SCENARIO_ORDER[0]
 NATIVE_PLOTS_ENABLED = False  # v4 uses the dedicated ReportLab renderer.
-REGISTRY_PATH = PROCESSED / "random_stream_registry.json"
+REGISTRY_PATH = RANDOM_STREAM_REGISTRY
 MC_SAMPLE_DIR = PROCESSED / "monte_carlo_samples_v4"
 MC_CANONICAL_PATH = PROCESSED / "monte_carlo_uncertainty_summary_canonical.csv"
 MC_BY_P50_PATH = PROCESSED / "monte_carlo_uncertainty_summary_by_p50.csv"
@@ -206,7 +213,7 @@ def deterministic_results() -> pd.DataFrame:
         material_m2 = float((group["kg_per_m2"] * group["ef_value"]).sum())
         energy_kwh_m2 = float(energy["kWh_per_m2_panel"].sum() * process_scale)
         if scenario == "Low_carbon_scenario":
-            energy_kg_m2 = energy_kwh_m2 * national_ef * 0.10
+            energy_kg_m2 = energy_kwh_m2 * national_ef * LOW_CARBON_GRID_RESIDUAL
         else:
             energy_kg_m2 = energy_kwh_m2 * national_ef
         total_m2 = material_m2 + energy_kg_m2
@@ -291,6 +298,16 @@ def monte_carlo(n: int = DEFAULT_N, seed: int = BASE_SEED) -> pd.DataFrame:
         )
         sample_path = MC_SAMPLE_DIR / f"mc_samples_{technology_id}_{scenario_id}.csv"
         sample_df.to_csv(sample_path, index=False, encoding="utf-8-sig")
+
+        # Persist the per-sample input vectors so an input-level tornado /
+        # sensitivity analysis can be reconstructed from the realized draws.
+        # File name is ``mc_inputs_*.csv`` (not ``mc_samples_*.csv``) so the
+        # figure renderer's ``mc_samples_*.csv`` glob is unaffected.
+        input_df = pd.DataFrame(draw["input_matrix"], columns=list(draw["input_labels"]))
+        input_df.insert(0, "total_kgCO2e_per_kWp", draw["total_kwp"])
+        input_path = MC_SAMPLE_DIR / f"mc_inputs_{technology_id}_{scenario_id}.csv"
+        input_df.to_csv(input_path, index=False, encoding="utf-8-sig")
+
         sample_manifest.append(
             {
                 "technology_id": technology_id,
@@ -321,7 +338,7 @@ def monte_carlo(n: int = DEFAULT_N, seed: int = BASE_SEED) -> pd.DataFrame:
 
 def write_sources() -> None:
     rows = [
-        ("ecoinvent material baseline", "13 queried factors; ecoinvent 3.9.1 Cutoff; IPCC 2021 GWP100", "data_input/单晶硅光伏材料排放因子1.xlsx"),
+        ("ecoinvent material baseline", "13 queried factors; ecoinvent 3.9.1 Cutoff; IPCC 2021 GWP100", "inputs/single_si_pv_material_emission_factors.xlsx"),
         ("low-carbon silicon", "11.2 kg CO2-eq/kg silicon claim verified by EPD Norway, REC/Elkem Solar", "https://www.pv-tech.org/rec-group-claims-lowest-carbon-footprint-for-silicon/"),
         ("primary aluminium", "15.1 t CO2e/t global primary aluminium; recycled aluminium 0.52 t CO2e/t", "https://international-aluminium.org/landing/as-well-as-aluminium-recycling-saving-95-of-the-energy-needed-for-primary-aluminium-production-the-recycling-process-saves-a-similar-percentage-in-greenhouse-gas-emissions/"),
         ("low-carbon aluminium", "Hydro low-carbon aluminium below 4 kg CO2e/kg compared with 14.8 world average", "https://www.hydro.com/en/global/aluminium/products/low-carbon-and-recycled-aluminium/"),
@@ -484,7 +501,7 @@ def write_report(det: pd.DataFrame, mc: pd.DataFrame) -> None:
         "",
         "v4保留v3全部因子和系统边界，仅将老师原始项目的九段PCG64随机流按稳定technology_id/scenario_id绑定。基础种子仍为42，每组20,000次；表格按P50展示排序，但排序不参与随机数分配。Monte Carlo GSD仍为项目假设，不代表ecoinvent官方不确定性。",
     ]
-    (DOCS / "高级LCA情景与MonteCarlo分析说明.md").write_text("\n".join(lines), encoding="utf-8-sig")
+    (DOCS / "advanced_lca_mc_summary.md").write_text("\n".join(lines), encoding="utf-8-sig")
 
 
 def main() -> None:
@@ -502,7 +519,7 @@ def main() -> None:
             )
     else:
         (DOCS / "native_plot_backend_status.txt").write_text(
-            "Native plotting intentionally skipped for change_factor_v4_rng_stabilized. "
+            "Native plotting intentionally skipped for the AIMS v3 workflow. "
             "Factor-updated figures are generated by code/render_figures_reportlab.py.\n",
             encoding="utf-8",
         )
